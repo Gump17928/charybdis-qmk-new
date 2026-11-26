@@ -8,13 +8,14 @@ permissions:
 jobs:
   build:
     name: 'QMK Userspace Build'
-    uses: qmk/.github/.github/workflows/qmk_userspace_build.yml@main
+    # Pinned to the commits used by the last known-good build (2026-11-26); bump deliberately.
+    uses: qmk/.github/.github/workflows/qmk_userspace_build.yml@01daf5113fa50804558f21cc074ab99ba84ddeaf
     with:
       qmk_repo: bastardkb/bastardkb-qmk
-      qmk_ref: main
+      qmk_ref: 70912524452a217d056f22658713e3932a1f016b
 
   publish:
     name: 'QMK Userspace Publish'
-    uses: bastardkb/qmk_userspace/.github/workflows/qmk_userspace_publish.yml@main
+    uses: bastardkb/qmk_userspace/.github/workflows/qmk_userspace_publish.yml@80d06aa14cdf8bb5067069c7918e02662322781d
     if: always() && !cancelled()
     needs: build
