@@ -4,8 +4,8 @@
 #pragma once
 
 #ifdef VIA_ENABLE
-/* Bump layer count to 5 to expose ADJUST via VIA. */
-#    define DYNAMIC_KEYMAP_LAYER_COUNT 5
+/* Bump layer count to 6 to expose ADJUST and GAMING via VIA. */
+#    define DYNAMIC_KEYMAP_LAYER_COUNT 6
 #endif
 
 #ifndef __arm__

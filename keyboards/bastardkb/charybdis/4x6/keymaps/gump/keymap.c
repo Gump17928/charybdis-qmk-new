@@ -13,6 +13,7 @@ enum charybdis_keymap_layers {
     LAYER_RAISE,
     LAYER_POINTER,
     LAYER_ADJUST,
+    LAYER_GAMING,
 };
 
 /** \brief Automatically enable sniping-mode on the pointer layer. */
@@ -24,7 +25,7 @@ static uint16_t auto_pointer_layer_timer = 0;
 #    ifndef CHARYBDIS_AUTO_POINTER_LAYER_TRIGGER_TIMEOUT_MS
 #        define CHARYBDIS_AUTO_POINTER_LAYER_TRIGGER_TIMEOUT_MS 1000
 #    endif
-
+       
 #    ifndef CHARYBDIS_AUTO_POINTER_LAYER_TRIGGER_THRESHOLD
 #        define CHARYBDIS_AUTO_POINTER_LAYER_TRIGGER_THRESHOLD 8
 #    endif
@@ -60,10 +61,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //                            ╰───────────────────────────╯ ╰──────────────────
   ),
 
-  // LOWER: F-keys + symbols (left) + numpad (right).
+  // LOWER: F-keys + symbols (left) + numpad (right). Top-right key of the left half toggles GAMING.
   [LAYER_LOWER] = LAYOUT(
   // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
-       KC_GRV,   KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,      KC_F6,   KC_F7,   KC_F8,   KC_F9,  KC_F10,  KC_F11,
+       KC_GRV,   KC_F1,   KC_F2,   KC_F3,   KC_F4, TG(LAYER_GAMING),   KC_F6,   KC_F7,   KC_F8,   KC_F9,  KC_F10,  KC_F11,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
       _______,    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,       KC_6,    KC_7,    KC_8,    KC_9,    KC_0,  KC_F12,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
@@ -120,8 +121,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
                                   _______, _______, _______,    _______, _______,
-                                            _______, _______,     KC_P0
-  //                            ╰───────────────────────────╯ ╰──────────────────╯
+                                            _______, _______,     KC_P0  //                            ╰──────────────────────────╯ ╰─────────────────╯
+  ),
+
+  // GAMING: left = QWERTY shifted one column right (F->D, E->W); right = mouse only (everything else no-op).
+  // Left row 1 stays transparent so LOWER's TG key (top-right of the left half) can switch GAMING off.
+  [LAYER_GAMING] = LAYOUT(
+  // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
+      _______, _______, _______, _______, _______, _______,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+  // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
+      XXXXXXX,  KC_ESC,    KC_Q,    KC_W,    KC_E,    KC_R,    XXXXXXX, MS_WHLU, MS_BTN4, MS_BTN5, DPI_MOD, XXXXXXX,
+  // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
+      XXXXXXX,  KC_TAB,    KC_A,    KC_S,    KC_D,    KC_F,    XXXXXXX, MS_BTN1, MS_BTN2, MS_BTN3, SNIPING, XXXXXXX,
+  // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
+      XXXXXXX, KC_LSFT,    KC_Z,    KC_X,    KC_C,    KC_V,    XXXXXXX, MS_WHLD, DRGSCRL, XXXXXXX, XXXXXXX, XXXXXXX,
+  // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
+                                  XXXXXXX,   LOWER, KC_SPC,    XXXXXXX, XXXXXXX,
+                                           KC_LALT, KC_LCTL,   XXXXXXX  //                            ╰───────────────────────────╯ ╰──────────────────╯
   ),
 };
 // clang-format on
