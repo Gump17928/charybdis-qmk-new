@@ -153,9 +153,10 @@ The exact button-to-finger mapping needs your input (see open questions).
   key is now `TG(LAYER_GAMING)` (it replaced `F5` on the LOWER layer). On GAMING, left row 1 is
   transparent so the same chord switches it off.
 - Left half: QWERTY shifted one column right (F->D, E->W, S->A, D->S). Row 1 (numbers) is NOT shifted,
-  so the toggle chord works. `T`, `G`, `B` no longer exist on GAMING; the outer left column is a no-op.
-- Right half: mouse only. Home row `J K L ;` = `BTN1 BTN2 BTN3 SNIPING`; `U` wheel up; `M` wheel down;
-  `I` `O` = `BTN4` `BTN5`; `P` = `DPI_MOD`; `,` = `DRGSCRL`. Everything else is a no-op (including Enter/Backspace/Raise).
+  so the toggle chord works. The outer left column is a no-op; `T`, `G`, `B` moved to the right hand (see below).
+- Right half: mouse plus a few keys. Home row `J K L ;` = `BTN1 BTN2 BTN3 SNIPING`; `U` wheel up; `M` wheel down;
+  `I` `O` = `BTN4` `BTN5`; `P` = `DPI_MOD`; `,` = `DRGSCRL`. Top row `6 7 8 9 0`. Far-right column: `T` (row 2),
+  `G` (row 3), `B` (row 4), the column shifted off the left half. Everything else is a no-op (Enter/Backspace/Raise too).
 - Left thumbs: `GUI` is a no-op; `LOWER`, `SPACE`, `ALT`, `CTRL` unchanged.
 - Shift+click for FancyZones: unchanged (option A).
 - NKRO: not enabled (optional later).
