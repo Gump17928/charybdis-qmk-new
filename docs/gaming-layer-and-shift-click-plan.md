@@ -1,12 +1,13 @@
 # Plan: Shift+click (PowerToys FancyZones) and GAMING layer
 
-Status: GAMING layer IMPLEMENTED in the `gump` keymap (see section 8). Shift+click: no change (option A).
+Status: GAMING layer is built in the `gump` keymap (final layout in section 3, decisions in section 8,
+how to publish it in section 9). Shift+click: no change (option A).
 Target keymap:
 `keyboards/bastardkb/charybdis/4x6/keymaps/gump/` (QMK, RP2040, trackball on the right half).
 
-## 1. Current state (what exists today)
+## 1. State before GAMING was added
 
-Layers in [keymap.c](../keyboards/bastardkb/charybdis/4x6/keymaps/gump/keymap.c): `BASE(0) LOWER(1) RAISE(2) POINTER(3) ADJUST(4)`.
+Layers in [keymap.c](../keyboards/bastardkb/charybdis/4x6/keymaps/gump/keymap.c): `BASE(0) LOWER(1) RAISE(2) POINTER(3) ADJUST(4)`, plus `GAMING(5)` added afterwards.
 
 - Pointer layer is entered by **holding `F`** (`PT_F` = `LT(LAYER_POINTER, KC_F)`, left index finger).
 - On the pointer layer:
@@ -61,7 +62,7 @@ GAMING overrides POINTER. `DYNAMIC_KEYMAP_LAYER_COUNT` in `config.h` goes from 5
 
 **Toggle in and out (left hand only).**
 - In: hold `LOWER` (left thumb) and tap a left-hand key on the LOWER layer = `TG(LAYER_GAMING)`.
-  Proposed key: LOWER layer, bottom-left outer key (currently transparent).
+  The key is the top-right key of the left half (the `5` position) on the LOWER layer.
 - Out: on GAMING, leave that same position transparent (`_______`) and keep the `LOWER` thumb key.
   Holding `LOWER` and tapping the same key toggles GAMING off. This avoids a lone exit key that can
   be hit by accident mid-game.
@@ -79,55 +80,57 @@ no-op). Optional: `GU_TOGG` to disable the GUI key while gaming.
 **RGB.** The Argos module assigns a default color per layer, so layer 5 should light up with its own
 color. Cosmetic, verify after flashing.
 
-### Draft layout (outputs per physical position; to be confirmed)
+### Layout (as built; outputs per physical position)
 
-Left half (ESDF-style: finger-rest keys S/D/F physically output A/S/D, E physically outputs W):
+Left half (QWERTY shifted one column right: the physical F key outputs D, E outputs W, S outputs A, D outputs S):
 
 ```
-        outer   P1     P2     P3     P4     P5
-Row 1:  ESC     1      2      3      4      5
-Row 2:  TAB     --     Q      W      E      R
-Row 3:  LCTL    LSFT   A      S      D      F
-Row 4:  ____    Z      X      C      V      B        (____ = transparent: base Shift, or TG when LOWER is held)
-Thumbs: LCTL(top-left)  LOWER  SPACE  /  ALT  LCTL
+        P0(outer) P1     P2     P3     P4     P5(inner)
+Row 1:  ____      1      2      3      4      ____    (P0 and P5 transparent; P5 shows TG while LOWER is held)
+Row 2:  --        ESC    Q      W      E      R
+Row 3:  --        TAB    A      S      D      F
+Row 4:  --        LSFT   Z      X      C      V
+Thumbs: --  LOWER  SPACE  /  ALT  CTRL
 ```
+
+The left top-right key (P5, row 1) MUST stay transparent (`_______`). If it is set to a real key such
+as `KC_5`, it shadows the LOWER layer's `TG(LAYER_GAMING)` and GAMING can no longer be switched off
+with the keyboard (unplugging resets it).
 
 - Movement: W on the key above middle finger, A under ring finger, S under middle, D under index.
 - `LGUI` is removed from the left thumb (see above).
 
-Right half (mouse by itself; trackball keeps working normally):
+Right half (mouse plus a few keys; trackball keeps working normally):
 
 ```
-        P0     P1       P2       P3       P4       P5
-Row 1:  --     --       --       --       --       --
-Row 2:  --     WHEEL_UP BTN4     BTN5     DPI_MOD  --
-Row 3:  --     BTN1     BTN2     BTN3     SNIPING  --      (home row mouse buttons)
-Row 4:  --     WHEEL_DN DRGSCRL  --       --       --
-Thumbs: ENTER (chat)  --   /  BACKSPACE
+        P0(inner) P1       P2       P3       P4       P5(outer)
+Row 1:  6         7        8        9        0        --
+Row 2:  T         WHEEL_UP BTN4     BTN5     DPI_MOD  --
+Row 3:  G         BTN1     BTN2     BTN3     SNIPING  --      (home row mouse buttons)
+Row 4:  B         WHEEL_DN DRGSCRL  --       --       --
+Thumbs: all no-op
 ```
 
 Keycodes: `MS_BTN1..MS_BTN5`, `MS_WHLU`, `MS_WHLD`, Argos keys `DPI_MOD`, `SNIPING`, `DRGSCRL`.
 `--` means `XXXXXXX` (no-op) so a stray right-hand press cannot type into a game.
 
-The exact button-to-finger mapping needs your input (see open questions).
+To change a mapping, edit the `LAYER_GAMING` array in keymap.c.
 
-## 4. Implementation steps (when approved)
+## 4. Files changed
 
-1. `keymap.c`: add `LAYER_GAMING` to the enum; add the GAMING layer array; add `TG(LAYER_GAMING)` on the
-   LOWER layer's bottom-left outer key; (option B) right thumb `KC_LSFT` on POINTER.
-2. `config.h`: `DYNAMIC_KEYMAP_LAYER_COUNT 6`.
-3. `rules.mk`: `NKRO_ENABLE = yes` (optional).
-4. Commit and push; wait for the green run and the new release.
-5. Flash **both halves** from that release.
+1. `keymap.c`: `LAYER_GAMING` in the enum; the GAMING layer array; `TG(LAYER_GAMING)` on the LOWER layer's
+   top-right-of-left-half key (replacing `F5`).
+2. `config.h`: `DYNAMIC_KEYMAP_LAYER_COUNT 6` (only used if VIA is enabled).
+3. `rules.mk`: unchanged (NKRO not enabled).
 
 ## 5. Test checklist
 
-- [ ] Hold `LOWER` + toggle key turns GAMING on; the same chord turns it off.
+- [ ] Hold `LOWER` + the top-right key of the left half (the `5`) turns GAMING on; the same chord turns it off.
 - [ ] GAMING stays on after releasing `LOWER`.
-- [ ] Left half: ESDF-shifted WASD outputs correctly in a game or a key tester.
+- [ ] Left half: shifted WASD outputs correctly in a game or a key tester.
 - [ ] No Windows key activation on the left thumb.
-- [ ] Right-hand home row buttons click; wheel and DPI keys work; trackball moves normally.
-- [ ] Right-hand letters do nothing in GAMING (except Enter and Backspace).
+- [ ] Right-hand home row buttons click; `BTN4`/`BTN5`, wheel and DPI keys work; trackball moves normally.
+- [ ] Right half: `6`-`0` and inner-column `T`/`G`/`B` type; every other right-hand key does nothing.
 - [ ] Normal typing and the `F` pointer layer behave as before after toggling GAMING off.
 - [ ] Shift + held click drags a window and shows FancyZones.
 - [ ] Caps Lock still lights red (the Argos indicator) without breaking input.
@@ -138,14 +141,14 @@ The exact button-to-finger mapping needs your input (see open questions).
 - Fast edit-and-flash loop: each change needs CI and a reflash of both halves.
 - Rollback: reflash the previous release's `.uf2` on both halves (keep old releases).
 
-## 7. Open questions (need your answers before implementing)
+## 7. Questions that were answered
 
-1. Which mouse buttons and which fingers on the right home row (left, right, middle, side buttons)? Mirror your old mouse?
-2. In GAMING, should every other right-half key be a no-op, or keep some (Enter, Backspace, number row)?
-3. Left half: is the ESDF-style one-column shift right? Which extra keys do you need near WASD (Shift, Ctrl, Space, Tab, 1-5, R, F, G)?
-4. Toggle: is "hold LOWER + tap bottom-left outer key" acceptable, or do you want a dedicated key?
-5. FancyZones: try the PowerToys option C first, or go straight to option B?
-6. Should the Windows key be disabled while GAMING is on?
+1. Mouse buttons: home row `J K L` = `BTN1 BTN2 BTN3`, plus `BTN4`/`BTN5`, wheel, DPI, sniping, drag-scroll as in section 3.
+2. Other right-half keys: no-op, except `6`-`0` and `T`/`G`/`B`.
+3. Left half: same QWERTY layout shifted one column right.
+4. Toggle: `LOWER` + top-right key of the left half; no dedicated key.
+5. FancyZones: no change for now.
+6. Windows key disabled in GAMING.
 
 ## 8. Decisions and what was implemented
 
@@ -153,10 +156,32 @@ The exact button-to-finger mapping needs your input (see open questions).
   key is now `TG(LAYER_GAMING)` (it replaced `F5` on the LOWER layer). On GAMING, left row 1 is
   transparent so the same chord switches it off.
 - Left half: QWERTY shifted one column right (F->D, E->W, S->A, D->S). Row 1 (numbers) is NOT shifted,
-  so the toggle chord works. The outer left column is a no-op; `T`, `G`, `B` moved to the right hand (see below).
+  so the toggle chord works; its top-right key (the `5`) is transparent on purpose. The outer left column is a no-op.
 - Right half: mouse plus a few keys. Home row `J K L ;` = `BTN1 BTN2 BTN3 SNIPING`; `U` wheel up; `M` wheel down;
-  `I` `O` = `BTN4` `BTN5`; `P` = `DPI_MOD`; `,` = `DRGSCRL`. Top row `6 7 8 9 0`. Far-right column: `T` (row 2),
-  `G` (row 3), `B` (row 4), the column shifted off the left half. Everything else is a no-op (Enter/Backspace/Raise too).
+  `I` `O` = `BTN4` `BTN5`; `P` = `DPI_MOD`; `,` = `DRGSCRL`. Top row `6 7 8 9 0`. Inner column: `T` (row 2),
+  `G` (row 3), `B` (row 4). Everything else is a no-op (Enter/Backspace/Raise too).
 - Left thumbs: `GUI` is a no-op; `LOWER`, `SPACE`, `ALT`, `CTRL` unchanged.
 - Shift+click for FancyZones: unchanged (option A).
 - NKRO: not enabled (optional later).
+
+## 9. Publishing the change yourself
+
+From the repo root (`charybdis-qmk-new`), after reviewing the diff:
+
+```powershell
+git status
+git diff
+git add keyboards/bastardkb/charybdis/4x6/keymaps/gump docs/gaming-layer-and-shift-click-plan.md
+git commit -m "gump: GAMING layer"
+git push origin main
+```
+
+Then:
+
+1. Open the repo's Actions tab and wait for the run on your commit to finish green.
+2. Open the newest release and download `bastardkb_charybdis_4x6_splinktegrated_rev1_gump.uf2`.
+3. Double-tap reset on each half and flash **both halves** with that same file.
+4. Run the checklist in section 5.
+
+PowerShell may print git's progress lines as an error and show exit code 1 even when the push worked.
+Confirm with `git status -sb` (should say `main...origin/main` with no ahead/behind).

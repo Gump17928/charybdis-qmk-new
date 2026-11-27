@@ -124,18 +124,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                             _______, _______,     KC_P0  //                            ╰──────────────────────────╯ ╰─────────────────╯
   ),
 
-  // GAMING: left = QWERTY shifted one column right (F->D, E->W); right = mouse plus 6-0 and T/G/B (the column
-  // shifted off the left) on the far right. Everything else on the right is a no-op.
-  // Left row 1 stays transparent so LOWER's TG key (top-right of the left half) can switch GAMING off.
+  // GAMING: left = QWERTY shifted one column right (F->D, E->W); right = mouse, 6-0, and T/G/B on the inner column.
+  // Everything else on the right is a no-op.
+  // Left top-right key (the 5) must stay transparent so LOWER's TG key can switch GAMING off.
   [LAYER_GAMING] = LAYOUT(
   // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
-      _______, _______, _______, _______, _______, _______,      KC_6,    KC_7,    KC_8,    KC_9,    KC_0, XXXXXXX,
+      _______, KC_1, KC_2, KC_3, KC_4, _______,      KC_6,    KC_7,    KC_8,    KC_9,    KC_0, XXXXXXX,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-      XXXXXXX,  KC_ESC,    KC_Q,    KC_W,    KC_E,    KC_R,    XXXXXXX, MS_WHLU, MS_BTN4, MS_BTN5, DPI_MOD,    KC_T,
+      XXXXXXX,  KC_ESC,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T, MS_WHLU, MS_BTN4, MS_BTN5, DPI_MOD,    XXXXXXX,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-      XXXXXXX,  KC_TAB,    KC_A,    KC_S,    KC_D,    KC_F,    XXXXXXX, MS_BTN1, MS_BTN2, MS_BTN3, SNIPING,    KC_G,
+      XXXXXXX,  KC_TAB,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G, MS_BTN1, MS_BTN2, MS_BTN3, SNIPING,    XXXXXXX,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-      XXXXXXX, KC_LSFT,    KC_Z,    KC_X,    KC_C,    KC_V,    XXXXXXX, MS_WHLD, DRGSCRL, XXXXXXX, XXXXXXX,    KC_B,
+      XXXXXXX, KC_LSFT,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B, MS_WHLD, DRGSCRL, XXXXXXX, XXXXXXX,    XXXXXXX,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
                                   XXXXXXX,   LOWER, KC_SPC,    XXXXXXX, XXXXXXX,
                                            KC_LALT, KC_LCTL,   XXXXXXX  //                            ╰───────────────────────────╯ ╰──────────────────╯
