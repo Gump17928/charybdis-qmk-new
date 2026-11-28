@@ -46,6 +46,7 @@ SIMPLE = {
     "MS_BTN1": "LClick", "MS_BTN2": "RClick", "MS_BTN3": "MClick", "MS_BTN4": "Btn4", "MS_BTN5": "Btn5",
     "MS_WHLU": "Whl\u2191", "MS_WHLD": "Whl\u2193",
     "DPI_MOD": "DPI", "S_D_MOD": "SnpDPI", "SNIPING": "Snipe", "DRGSCRL": "DrgScr", "CURSOR": "Cursor",
+    "CTL_SCRL": "Ctl+Scr",
     "PBRIGHT": "Bright", "PZOOM": "Zoom", "PVOLUME": "Volume", "PTABS": "Tabs", "PHIST": "Hist",
     "RM_TOGG": "RGB", "RM_NEXT": "FX+", "RM_PREV": "FX-", "RM_HUEU": "Hue+", "RM_HUED": "Hue-",
     "RM_SATU": "Sat+", "RM_SATD": "Sat-", "RM_VALU": "Bri+", "RM_VALD": "Bri-", "RM_SPDU": "Spd+",

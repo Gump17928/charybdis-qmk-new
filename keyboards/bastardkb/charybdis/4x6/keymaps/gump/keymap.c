@@ -2,6 +2,8 @@
  * Personal keymap for @Gump17928. Sofle-flavored port on top of BastardKB Charybdis.
  */
 #include QMK_KEYBOARD_H
+#include "bk_pointing_device.h" // module header (also used by BastardKB's own keymaps) for bkpd_mode_* functions
+#include "scroll_accel.h"
 
 #ifdef CHARYBDIS_AUTO_POINTER_LAYER_TRIGGER_ENABLE
 #    include "timer.h"
@@ -38,6 +40,11 @@ static uint16_t auto_pointer_layer_timer = 0;
 #define PT_F  LT(LAYER_POINTER, KC_F)
 // Hold ; for the right-hand pointer layer (one-handed mouse use); tap for a normal ;.
 #define PT_SCLN LT(LAYER_POINTER_R, KC_SCLN)
+
+// Hold to turn the ball into Ctrl+scroll (zoom in most apps): holds Ctrl and enables drag-scroll.
+enum custom_keycodes {
+    CTL_SCRL = SAFE_RANGE,
+};
 
 #ifndef POINTING_DEVICE_ENABLE
 #    define DRGSCRL KC_NO
@@ -108,7 +115,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
       XXXXXXX, _______, DRGSCRL, SNIPING,  CURSOR, PBRIGHT,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______, XXXXXXX,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
                                   MS_BTN2, MS_BTN1, MS_BTN3,    XXXXXXX, XXXXXXX,
-                                           XXXXXXX, MS_BTN2,    XXXXXXX
+                                          CTL_SCRL, MS_BTN2,    XXXXXXX
   //                            ╰───────────────────────────╯ ╰──────────────────╯
   ),
 
@@ -156,16 +163,55 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
       _______, _______, _______, _______, _______, _______,    SNIPING, DRGSCRL,  CURSOR,   PZOOM, PVOLUME,   PTABS,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
-                                  MS_BTN2, MS_BTN1, MS_BTN3,    XXXXXXX, XXXXXXX,
-                                           XXXXXXX, MS_BTN2,    XXXXXXX
+                                  MS_BTN2, MS_BTN1, MS_BTN3,   CTL_SCRL, XXXXXXX,
+                                          CTL_SCRL, MS_BTN2,    XXXXXXX
   //                            ╰──────────────────────────╯ ╰─────────────╯
   ),
 };
 // clang-format on
 
+static bool ctl_scrl_held = false;
+
 // Tri-layer: holding LOWER + RAISE together activates ADJUST.
+// Also drops Ctrl if the pointer layers end while CTL_SCRL is held, so Ctrl cannot stick.
 layer_state_t layer_state_set_user(layer_state_t state) {
+    if (ctl_scrl_held && !layer_state_cmp(state, LAYER_POINTER) && !layer_state_cmp(state, LAYER_POINTER_R)) {
+        unregister_code(KC_LCTL);
+        ctl_scrl_held = false;
+    }
     return update_tri_layer_state(state, LAYER_LOWER, LAYER_RAISE, LAYER_ADJUST);
+}
+
+// The pointing module also calls process_record_user, so this can run twice per event; keep it idempotent.
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (keycode != CTL_SCRL) {
+        return true;
+    }
+    if (record->event.pressed) {
+        if (!ctl_scrl_held) {
+            ctl_scrl_held = true;
+            register_code(KC_LCTL);
+            bkpd_mode_set_active(MODE_DRAGSCROLL);
+        }
+    } else if (ctl_scrl_held) {
+        bkpd_mode_release(MODE_DRAGSCROLL);
+        unregister_code(KC_LCTL);
+        ctl_scrl_held = false;
+    }
+    return false;
+}
+
+static scroll_accel_t scroll_accel_v, scroll_accel_h;
+
+// Drag-scroll gets faster the faster the ball rolls (see scroll_accel.h). Ctrl+scroll (CTL_SCRL) stays 1:1 so zoom
+// steps stay predictable. The pointing module also calls this hook, which scroll_accel_apply tolerates.
+report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
+    if (bkpd_mode_get_active_id() == MODE_DRAGSCROLL && !ctl_scrl_held) {
+        const uint32_t now = timer_read32();
+        mouse_report.v     = scroll_accel_apply(&scroll_accel_v, mouse_report.v, now);
+        mouse_report.h     = scroll_accel_apply(&scroll_accel_h, mouse_report.h, now);
+    }
+    return mouse_report;
 }
 
 // Tapping another key while PT_F or PT_SCLN is held selects the pointer layer; rolls into the letter still type it.
