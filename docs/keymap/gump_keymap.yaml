@@ -149,7 +149,7 @@ layers:
     - {t: ▽, type: trans}
     - ''
   - [RClick, LClick, MClick, '', '']
-  - ['', RClick, '']
+  - [Ctl+Scr, RClick, '']
   Adjust:
   - [Boot, '', '', '', '', '', '[', KP7, KP8, KP9, ']', EE Clr]
   - ['', Hue-, Hue+, Sat-, Sat+, FX+, KP+, KP4, KP5, KP6, KP-, KP=]
@@ -230,5 +230,5 @@ layers:
     - Zoom
     - Volume
     - Tabs
-  - [RClick, LClick, MClick, '', '']
-  - ['', RClick, '']
+  - [RClick, LClick, MClick, Ctl+Scr, '']
+  - [Ctl+Scr, RClick, '']
