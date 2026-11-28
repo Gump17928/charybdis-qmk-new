@@ -9,3 +9,9 @@
 *.hex
 *.bin
 *.uf2
+
+# Python (keymap drawing tools)
+.venv/
+venv/
+__pycache__/
+*.pyc

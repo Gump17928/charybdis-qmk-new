@@ -185,3 +185,38 @@ Then:
 
 PowerShell may print git's progress lines as an error and show exit code 1 even when the push worked.
 Confirm with `git status -sb` (should say `main...origin/main` with no ahead/behind).
+
+## 10. Right-hand pointer layer (hold `;`)
+
+For one-handed mouse use. Hold `;` (`PT_SCLN` = `LT(LAYER_POINTER_R, KC_SCLN)`); tap still types `;`.
+The existing left-hand pointer layer (hold `F`) is unchanged. `LAYER_POINTER_R` is layer 6 (after GAMING).
+
+Left half: transparent (typing, Shift, Ctrl still work), except the left thumb cluster, which keeps the same
+buttons as the `F` pointer layer: `BTN2 BTN1 BTN3` / `-- BTN2`.
+
+Right half (P0 inner to P5 outer):
+
+```
+        P0       P1       P2       P3       P4       P5
+Row 1:  --       --       --       --       --       --
+Row 2:  DPI_MOD  PBRIGHT  BTN4     BTN5     S_D_MOD  --
+Row 3:  --       BTN1     BTN2     BTN3     ____     --      (____ = ; layer-tap key, keep transparent)
+Row 4:  SNIPING  DRGSCRL  CURSOR   PZOOM    PVOLUME  PTABS
+Thumbs: all no-op
+```
+
+- Permissive hold also applies to `;`: pressing `;`, tapping another key, then releasing `;` within the tapping
+  term counts as a hold. Fast rolls into `;` still type `;`.
+- Layer count in `config.h` is now 7 (only used if VIA is enabled).
+- The `F` pointer layer keeps its Argos auto-sniping behavior if that is enabled; layer 6 does not get it
+  (the module keys this to the auto-mouse layer, layer 3).
+- `PT_SCLN` is not used on GAMING or LOWER/RAISE (those layers define their own `;` position).
+
+Test checklist:
+
+- [ ] Tap `;` types `;`; holding `;` with the right pinky activates the layer (RGB layer color changes).
+- [ ] `J K L` click left/right/middle; `H`/`'` do nothing; `BTN4`/`BTN5` on `I`/`O`.
+- [ ] Left thumb buttons still click while the right-hand layer is held.
+- [ ] Bottom-row keys switch the ball modes (sniping, drag-scroll, cursor, zoom, volume, tabs) only while held.
+- [ ] Releasing `;` returns the ball to normal speed and cursor mode.
+- [ ] Typing `;` in normal text (code, rolls like `l;`) behaves as before.

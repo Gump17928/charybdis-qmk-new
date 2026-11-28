@@ -1,0 +1,2 @@
+# Generated keymap drawings: always LF so Windows and CI output are identical.
+docs/keymap/* text eol=lf

@@ -14,6 +14,7 @@ enum charybdis_keymap_layers {
     LAYER_POINTER,
     LAYER_ADJUST,
     LAYER_GAMING,
+    LAYER_POINTER_R,
 };
 
 /** \brief Automatically enable sniping-mode on the pointer layer. */
@@ -35,6 +36,8 @@ static uint16_t auto_pointer_layer_timer = 0;
 #define RAISE MO(LAYER_RAISE)
 // Hold F to enter the trackball/pointer layer; tap for a normal F.
 #define PT_F  LT(LAYER_POINTER, KC_F)
+// Hold ; for the right-hand pointer layer (one-handed mouse use); tap for a normal ;.
+#define PT_SCLN LT(LAYER_POINTER_R, KC_SCLN)
 
 #ifndef POINTING_DEVICE_ENABLE
 #    define DRGSCRL KC_NO
@@ -52,7 +55,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
        KC_ESC,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,       KC_Y,    KC_U,    KC_I,    KC_O,    KC_P, KC_BSPC,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       KC_TAB,    KC_A,    KC_S,    KC_D,    PT_F,    KC_G,       KC_H,    KC_J,    KC_K,    KC_L, KC_SCLN, KC_QUOT,
+       KC_TAB,    KC_A,    KC_S,    KC_D,    PT_F,    KC_G,       KC_H,    KC_J,    KC_K,    KC_L, PT_SCLN, KC_QUOT,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
       KC_LSFT,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,       KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH, KC_RSFT,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
@@ -140,6 +143,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                   XXXXXXX,   LOWER, KC_SPC,    XXXXXXX, XXXXXXX,
                                            KC_LALT, KC_LCTL,   XXXXXXX  //                            ╰───────────────────────────╯ ╰──────────────────╯
   ),
+
+  // POINTER_R: hold ; for one-handed mouse use. Left half is transparent (typing and Shift still work) except the
+  // left thumb buttons. Right home row J K L = buttons 1-3 (; stays transparent: it is the layer-tap key).
+  [LAYER_POINTER_R] = LAYOUT(
+  // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
+      _______, _______, _______, _______, _______, _______,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+  // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
+      _______, _______, _______, _______, _______, _______,    DPI_MOD, PBRIGHT, MS_BTN4, MS_BTN5, S_D_MOD, XXXXXXX,
+  // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
+      _______, _______, _______, _______, _______, _______,    XXXXXXX, MS_BTN1, MS_BTN2, MS_BTN3, _______, XXXXXXX,
+  // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
+      _______, _______, _______, _______, _______, _______,    SNIPING, DRGSCRL,  CURSOR,   PZOOM, PVOLUME,   PTABS,
+  // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
+                                  MS_BTN2, MS_BTN1, MS_BTN3,    XXXXXXX, XXXXXXX,
+                                           XXXXXXX, MS_BTN2,    XXXXXXX
+  //                            ╰──────────────────────────╯ ╰─────────────╯
+  ),
 };
 // clang-format on
 
@@ -148,7 +168,7 @@ layer_state_t layer_state_set_user(layer_state_t state) {
     return update_tri_layer_state(state, LAYER_LOWER, LAYER_RAISE, LAYER_ADJUST);
 }
 
-// Tapping another key while PT_F is held selects the pointer layer; rolls into F still type f.
+// Tapping another key while PT_F or PT_SCLN is held selects the pointer layer; rolls into the letter still type it.
 bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
-    return keycode == PT_F;
+    return keycode == PT_F || keycode == PT_SCLN;
 }
