@@ -52,7 +52,7 @@ no firmware change, so test it first.
 
 ### Goals (as I understand them)
 - Toggle GAMING on and off using the **left hand only**. It stays on until toggled off.
-- Right half acts as the mouse by itself: mouse buttons on the right **home row**.
+- Right half acts as the mouse by itself: mouse buttons on the right **bottom row**, leaving the home row free so the hand can move.
 - Left half carries movement with WASD shifted one column toward the home position (ortholinear/dactyl fit).
 
 ### Design decisions (recommended)
@@ -105,14 +105,18 @@ Right half (mouse plus a few keys; trackball keeps working normally):
 ```
         P0(inner) P1       P2       P3       P4       P5(outer)
 Row 1:  6         7        8        9        0        --
-Row 2:  T         WHEEL_UP BTN4     BTN5     DPI_MOD  --
-Row 3:  G         BTN1     BTN2     BTN3     SNIPING  --      (home row mouse buttons)
-Row 4:  B         WHEEL_DN DRGSCRL  --       --       --
-Thumbs: all no-op
+Row 2:  T         --       WHEEL_UP WHEEL_DN DPI_MOD  --
+Row 3:  G         --       --       --       --       --      (home row left empty on purpose)
+Row 4:  B         BTN1     BTN2     BTN3     BTN4     BTN5    (mouse buttons, bottom row)
+Thumbs: all no-op (the right thumb stays on the trackball)
 ```
 
-Keycodes: `MS_BTN1..MS_BTN5`, `MS_WHLU`, `MS_WHLD`, Argos keys `DPI_MOD`, `SNIPING`, `DRGSCRL`.
+Keycodes: `MS_BTN1..MS_BTN5`, `MS_WHLU`, `MS_WHLD`, Argos key `DPI_MOD`.
 `--` means `XXXXXXX` (no-op) so a stray right-hand press cannot type into a game.
+
+Finger layout on the bottom row: index = `BTN1` (left click), middle = `BTN2` (right click), ring = `BTN3`
+(middle click, ping), pinky = `BTN4` and `BTN5` (side buttons, e.g. voice chat). Wheel up/down sit on row 2 above
+`BTN2`/`BTN3`. Drag-scroll and sniping are not on GAMING.
 
 To change a mapping, edit the `LAYER_GAMING` array in keymap.c.
 
@@ -129,7 +133,7 @@ To change a mapping, edit the `LAYER_GAMING` array in keymap.c.
 - [ ] GAMING stays on after releasing `LOWER`.
 - [ ] Left half: shifted WASD outputs correctly in a game or a key tester.
 - [ ] No Windows key activation on the left thumb.
-- [ ] Right-hand home row buttons click; `BTN4`/`BTN5`, wheel and DPI keys work; trackball moves normally.
+- [ ] Right-hand bottom-row buttons click (`BTN1`-`BTN5`); wheel keys on row 2 and the DPI key work; trackball moves normally.
 - [ ] Right half: `6`-`0` and inner-column `T`/`G`/`B` type; every other right-hand key does nothing.
 - [ ] Normal typing and the `F` pointer layer behave as before after toggling GAMING off.
 - [ ] Shift + held click drags a window and shows FancyZones.
@@ -143,7 +147,7 @@ To change a mapping, edit the `LAYER_GAMING` array in keymap.c.
 
 ## 7. Questions that were answered
 
-1. Mouse buttons: home row `J K L` = `BTN1 BTN2 BTN3`, plus `BTN4`/`BTN5`, wheel, DPI, sniping, drag-scroll as in section 3.
+1. Mouse buttons: originally the home row `J K L`; moved to the bottom row (see section 8).
 2. Other right-half keys: no-op, except `6`-`0` and `T`/`G`/`B`.
 3. Left half: same QWERTY layout shifted one column right.
 4. Toggle: `LOWER` + top-right key of the left half; no dedicated key.
@@ -157,9 +161,11 @@ To change a mapping, edit the `LAYER_GAMING` array in keymap.c.
   transparent so the same chord switches it off.
 - Left half: QWERTY shifted one column right (F->D, E->W, S->A, D->S). Row 1 (numbers) is NOT shifted,
   so the toggle chord works; its top-right key (the `5`) is transparent on purpose. The outer left column is a no-op.
-- Right half: mouse plus a few keys. Home row `J K L ;` = `BTN1 BTN2 BTN3 SNIPING`; `U` wheel up; `M` wheel down;
-  `I` `O` = `BTN4` `BTN5`; `P` = `DPI_MOD`; `,` = `DRGSCRL`. Top row `6 7 8 9 0`. Inner column: `T` (row 2),
-  `G` (row 3), `B` (row 4). Everything else is a no-op (Enter/Backspace/Raise too).
+- Right half: mouse buttons on the bottom row `M , . / (outer)` = `BTN1 BTN2 BTN3 BTN4 BTN5`; the home row is empty so the
+  hand has room to move. The right thumb stays on the ball, so right thumb keys are no-ops. `WHEEL_UP`/`WHEEL_DN` are on row 2
+  (directly above `BTN2`/`BTN3`); `P` = `DPI_MOD`.
+  Top row `6 7 8 9 0`. Inner column: `T` (row 2), `G` (row 3), `B` (row 4). Everything else is a no-op. Drag-scroll and sniping
+  were removed from GAMING.
 - Left thumbs: `GUI` is a no-op; `LOWER`, `SPACE`, `ALT`, `CTRL` unchanged.
 - Shift+click for FancyZones: unchanged (option A).
 - NKRO: not enabled (optional later).

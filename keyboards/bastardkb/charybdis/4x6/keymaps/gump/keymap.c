@@ -134,21 +134,21 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                             _______, _______,     KC_P0  //                            ╰──────────────────────────╯ ╰─────────────────╯
   ),
 
-  // GAMING: left = QWERTY shifted one column right (F->D, E->W); right = mouse, 6-0, and T/G/B on the inner column.
-  // Everything else on the right is a no-op.
+  // GAMING: left = QWERTY shifted one column right (F->D, E->W). Right half: the thumb stays on the ball, so every mouse key is
+  // on a finger: bottom row = LMB RMB MMB M4 M5, wheel on row 2, plus 6-0, DPI and T/G/B; the home row is left empty on purpose.
   // Left top-right key (the 5) must stay transparent so LOWER's TG key can switch GAMING off.
   [LAYER_GAMING] = LAYOUT(
   // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
-      _______, KC_1, KC_2, KC_3, KC_4, _______,      KC_6,    KC_7,    KC_8,    KC_9,    KC_0, XXXXXXX,
+      KC_ESC, KC_1, KC_2, KC_3, KC_4, KC_5,      KC_6,    KC_7,    KC_8,    KC_9,    KC_0, XXXXXXX,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-      XXXXXXX,  KC_ESC,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T, MS_WHLU, MS_BTN4, MS_BTN5, DPI_MOD,    XXXXXXX,
+      KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    XXXXXXX, XXXXXXX, MS_WHLU, MS_WHLD, DPI_MOD,    XXXXXXX,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-      XXXXXXX,  KC_TAB,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G, MS_BTN1, MS_BTN2, MS_BTN3, SNIPING,    XXXXXXX,
+      KC_LSFT,  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    MS_WHLU, KC_N, KC_M, XXXXXXX, XXXXXXX,    XXXXXXX,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-      XXXXXXX, KC_LSFT,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B, MS_WHLD, DRGSCRL, XXXXXXX, XXXXXXX,    XXXXXXX,
+      KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    MS_WHLD, MS_BTN1, MS_BTN2, MS_BTN3, MS_BTN4,    MS_BTN5,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
                                   XXXXXXX,   LOWER, KC_SPC,    XXXXXXX, XXXXXXX,
-                                           KC_LALT, KC_LCTL,   XXXXXXX  //                            ╰───────────────────────────╯ ╰──────────────────╯
+                                           KC_LALT, KC_LCTL,   XXXXXXX  //                            ╰──────────────────────────╯ ╰────────────────────╯
   ),
 
   // POINTER_R: hold ; for one-handed mouse use. Left half is transparent (typing and Shift still work) except the
