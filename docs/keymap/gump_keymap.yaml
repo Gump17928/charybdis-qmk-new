@@ -164,21 +164,10 @@ layers:
     - {t: ▽, type: trans}
     - KP0
   Gaming:
-  - - {t: ▽, type: trans}
-    - '1'
-    - '2'
-    - '3'
-    - '4'
-    - {t: ▽, type: trans}
-    - '6'
-    - '7'
-    - '8'
-    - '9'
-    - '0'
-    - ''
-  - ['', Esc, Q, W, E, R, T, Whl↑, Btn4, Btn5, DPI, '']
-  - ['', Tab, A, S, D, F, G, LClick, RClick, MClick, Snipe, '']
-  - ['', Shift, Z, X, C, V, B, Whl↓, DrgScr, '', '', '']
+  - [Esc, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '']
+  - [Tab, Q, W, E, R, T, '', '', Whl↑, Whl↓, DPI, '']
+  - [Shift, A, S, D, F, G, Whl↑, N, M, '', '', '']
+  - [Ctrl, Z, X, C, V, B, Whl↓, LClick, RClick, MClick, Btn4, Btn5]
   - ['', Lower, Space, '', '']
   - [Alt, Ctrl, '']
   Pointer R:
